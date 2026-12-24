@@ -4,13 +4,19 @@ import { profile } from '@/data/profile'
 import { durationSince, plural } from '@/utils/dates'
 
 const internships = profile.jobs.filter((j) => j.type === 'internship').length
-const { education: edu } = profile
+const { education: edu, postgrad: pg } = profile
 
-const facts = computed(() => [
-  { label: 'Experience', value: `${durationSince(profile.fullTimeStart)} full-time, plus ${plural(internships, 'internship')}` },
-  { label: 'Location', value: `${profile.location} · ${profile.relocation}` },
-  { label: 'Open to', value: profile.openTo.join(' · ') },
-  { label: 'Education', value: `${edu.short}, ${edu.degreeShort} · ${edu.cgpa} CGPA` },
+const facts = computed<{ label: string; lines: string[] }[]>(() => [
+  { label: 'Experience', lines: [`${durationSince(profile.fullTimeStart)} full-time, plus ${plural(internships, 'internship')}`] },
+  { label: 'Location', lines: [`${profile.location} · ${profile.relocation}`] },
+  { label: 'Open to', lines: [profile.openTo.join(' · ')] },
+  {
+    label: 'Education',
+    lines: [
+      `${pg.school} · ${pg.degreeShort} (${pg.modeShort}, in progress)`,
+      `${edu.short} · ${edu.degreeShort} · ${edu.cgpa} CGPA`,
+    ],
+  },
 ])
 </script>
 
@@ -18,7 +24,7 @@ const facts = computed(() => [
   <dl class="facts">
     <div v-for="fact in facts" :key="fact.label">
       <dt>{{ fact.label }}</dt>
-      <dd>{{ fact.value }}</dd>
+      <dd><span v-for="line in fact.lines" :key="line">{{ line }}</span></dd>
     </div>
   </dl>
 </template>
@@ -34,6 +40,8 @@ const facts = computed(() => [
 .facts div + div { padding-left: 20px; border-left: 1px solid var(--rule); }
 dt { font-size: 13px; font-weight: 600; color: var(--soft); }
 dd { margin: 4px 0 0; font-size: 15px; font-weight: 500; }
+dd span { display: block; }
+dd span + span { margin-top: 6px; }
 @media (max-width: 900px) {
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .facts div:nth-child(3) { padding-left: 0; border-left: 0; }

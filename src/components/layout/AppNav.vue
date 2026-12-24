@@ -15,6 +15,7 @@ const links = [
       <a class="logo" href="#top"><span class="mono">{{ profile.initials }}</span>{{ profile.name }}</a>
       <div class="links">
         <a v-for="link in links" :key="link.href" :href="link.href">{{ link.label }}</a>
+        <a class="res" :href="profile.contact.resume" download>Resume</a>
         <a class="cta" href="#contact">Contact</a>
       </div>
     </div>
@@ -37,5 +38,5 @@ nav .wrap { display: flex; align-items: center; gap: 16px; min-height: 64px; }
 .links a:hover { color: var(--ink); background: var(--tile); }
 .links .cta { background: var(--ink); color: var(--bg); }
 .links .cta:hover { background: var(--acc); color: var(--bg); }
-@media (max-width: 760px) { .links a:not(.cta) { display: none; } }
+@media (max-width: 760px) { .links a:not(.cta):not(.res) { display: none; } }
 </style>

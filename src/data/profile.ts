@@ -23,6 +23,8 @@ export const profile = {
     email: 'litakeatharva24@gmail.com',
     github: 'https://github.com/AtharvaLitake',
     linkedin: 'https://www.linkedin.com/in/atharva-litake',
+    /** File in public/; replace it to update the downloadable resume. */
+    resume: './Atharva_Litake_Resume.pdf',
   },
 
   education: {
@@ -33,6 +35,15 @@ export const profile = {
     years: '2021 – 2025',
     cgpa: 9.75,
     scale: 10,
+  },
+  /** Degree in progress, shown above the completed one. */
+  postgrad: {
+    school: 'BITS Pilani',
+    degree: 'M.Tech in Artificial Intelligence and Machine Learning',
+    degreeShort: 'M.Tech AI & ML',
+    mode: 'Work Integrated Learning Programme (WILP)',
+    modeShort: 'WILP',
+    years: '2026 – 2028',
   },
 
   projects: {

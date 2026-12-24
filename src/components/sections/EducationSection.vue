@@ -4,6 +4,7 @@ import AppIcon from '@/components/ui/AppIcon.vue'
 import CountUp from '@/components/ui/CountUp.vue'
 
 const edu = profile.education
+const pg = profile.postgrad
 const fill = `${(edu.cgpa / edu.scale) * 100}%`
 </script>
 
@@ -12,6 +13,14 @@ const fill = `${(edu.cgpa / edu.scale) * 100}%`
     <div class="wrap two">
       <div>
         <h2>Education</h2>
+        <div class="school pg">
+          <span class="now">In progress</span>
+          <div>
+            <h3>{{ pg.school }}</h3>
+            <p>{{ pg.degree }} · {{ pg.years }}</p>
+            <p class="mode">{{ pg.mode }}, alongside full-time work</p>
+          </div>
+        </div>
         <div class="school">
           <div>
             <h3>{{ edu.school }}</h3>
@@ -44,6 +53,10 @@ const fill = `${(edu.cgpa / edu.scale) * 100}%`
 .school { margin-top: 24px; border: 1px solid var(--rule); border-radius: 20px; padding: 26px; display: grid; gap: 18px; }
 .school h3 { font-size: 21px; }
 .school p { color: var(--soft); }
+.pg { margin-top: 24px; gap: 10px; }
+.pg + .school { margin-top: 12px; }
+.now { justify-self: start; font-size: 13px; font-weight: 600; color: var(--acc); background: var(--accs); padding: 4px 10px; border-radius: 999px; }
+.mode { font-size: 15px; }
 .gpa { display: grid; gap: 8px; }
 .score { align-items: baseline; }
 .label { color: var(--soft); font-weight: 600; font-size: 14px; }

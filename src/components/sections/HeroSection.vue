@@ -20,6 +20,7 @@ import BentoGrid from '@/components/hero/BentoGrid.vue'
           <p><RichText :text="profile.summary" /></p>
           <div class="btns">
             <a class="btn solid" href="#contact">Get in touch</a>
+            <a class="btn" :href="profile.contact.resume" download><AppIcon name="download" />Resume</a>
             <a class="btn" :href="profile.contact.github"><AppIcon name="github" />GitHub</a>
             <a class="btn" :href="profile.contact.linkedin"><AppIcon name="linkedin" />LinkedIn</a>
           </div>
@@ -47,6 +48,5 @@ h1 { font-size: clamp(44px, 6.4vw, 80px); font-weight: 800; letter-spacing: -.04
 @media (max-width: 560px) {
   .side .btns { display: grid; grid-template-columns: 1fr 1fr; }
   .side .btn { justify-content: center; }
-  .side .btn.solid { grid-column: 1 / -1; }
 }
 </style>
